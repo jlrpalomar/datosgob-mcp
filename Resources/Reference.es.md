@@ -1,6 +1,6 @@
 # Referencia de herramientas y búsqueda
 
-[Inglés](Reference.md) · **Español** · [Volver al README](../README.es.md)
+**Español** · [English](Reference.md) · [Volver al README](../README.md)
 
 Referencia detallada de datosgob-mcp: parámetros y respuestas de cada herramienta, cómo se
 comportan la búsqueda y los filtros, notas de diseño y limitaciones conocidas.

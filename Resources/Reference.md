@@ -1,6 +1,6 @@
 # Tools and search reference
 
-**English** · [Spanish](Reference.es.md) · [Back to the README](../README.md)
+[Español](Reference.es.md) · **English** · [Back to the README](../README.en.md)
 
 Detailed reference for datosgob-mcp: parameters and responses of each tool, how search and filters
 behave, design notes and known limitations. Tool names, parameters and response keys are in

@@ -2,11 +2,11 @@
 
 # datosgob-mcp
 
-**Spain's open data catalogue, and the BOJA, within reach of any AI assistant.**
+**El catálogo de datos abiertos de España, y el BOJA, al alcance de cualquier asistente de IA.**
 
-An **unofficial** [Model Context Protocol](https://modelcontextprotocol.io) server for Spain's
-national open data catalogue, [datos.gob.es](https://datos.gob.es), and the search service of the
-Official Gazette of the Regional Government of Andalusia (BOJA).
+Un servidor **no oficial** del [Model Context Protocol](https://modelcontextprotocol.io) para el
+catálogo nacional de datos abiertos [datos.gob.es](https://datos.gob.es) y el buscador del
+Boletín Oficial de la Junta de Andalucía (BOJA).
 
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/MCP-server-6E56CF)](https://modelcontextprotocol.io)
@@ -14,87 +14,90 @@ Official Gazette of the Regional Government of Andalusia (BOJA).
 [![License: EUPL 1.2](https://img.shields.io/badge/license-EUPL%201.2-blue.svg)](LICENSE)
 ![Read-only](https://img.shields.io/badge/tools-read--only-lightgrey.svg)
 
-[Quick start](#quick-start) ·
-[Connect a client](#connect-a-client) ·
-[Available tools](#available-tools) ·
-[Reference](Resources/Reference.md)
+[Inicio rápido](#inicio-rápido) ·
+[Conectar un cliente](#conectar-un-cliente) ·
+[Herramientas disponibles](#herramientas-disponibles) ·
+[Referencia](Resources/Reference.es.md)
 
-**English** · [Spanish](README.es.md)
+**Español** · [English](README.en.md)
 
 </div>
 
 ---
 
-Give your AI assistant direct access to the open data catalogue of the Spanish public sector.
+Da a tu asistente de IA acceso directo al catálogo de datos abiertos de las administraciones
+españolas.
 
-This server lets any MCP client (Claude, Codex, Cursor, VS Code, Windsurf, Gemini CLI, opencode and
-others) search the catalogue of [datos.gob.es](https://datos.gob.es), the national portal that
-gathers the datasets published by ministries, regional governments, provincial councils, city
-councils, universities and other bodies. Ask in natural language, for example *"What open data is
-there on air quality in CSV?"*, and the assistant will find the datasets, tell you who publishes
-them and when they were last updated, and give you the links to download their files.
+Este servidor permite que cualquier cliente MCP (Claude, Codex, Cursor, VS Code, Windsurf,
+Gemini CLI, opencode y otros) busque en el catálogo de [datos.gob.es](https://datos.gob.es), el
+portal nacional que reúne los conjuntos de datos (*datasets*) que publican ministerios,
+comunidades autónomas, diputaciones, ayuntamientos, universidades y otros organismos. Pregunta en
+lenguaje natural, por ejemplo *"¿Qué datos abiertos hay sobre calidad del aire en CSV?"*, y el
+asistente encontrará los conjuntos de datos, te dirá quién los publica y cuándo se actualizaron
+por última vez, y te dará los enlaces para descargar sus ficheros.
 
-It also includes a tool to search the **full text of the BOJA** since 1979.
+Además incluye una herramienta para buscar en el **texto completo del BOJA** desde 1979.
 
 | | |
 | --- | --- |
-| **Transport** | `stdio` |
-| **Authentication** | None: the catalogue and the BOJA are public |
-| **Coverage** | The datos.gob.es national catalogue (about 118,000 datasets from about 240 publishers) and the BOJA since 1979 |
-| **What it returns** | Metadata and links: dataset record, publisher, themes, dates, licences and downloadable files. **It does not return figures or download the files** |
-| **Language** | Tool names, descriptions and responses in Spanish |
-| **Status** | Unofficial, not affiliated with datos.gob.es, Red.es or the Regional Government of Andalusia |
+| **Transporte** | `stdio` |
+| **Autenticación** | Ninguna: el catálogo y el BOJA son públicos |
+| **Cobertura** | Catálogo nacional de datos.gob.es (unos 118.000 conjuntos de datos de unos 240 organismos publicadores) y BOJA desde 1979 |
+| **Qué devuelve** | Metadatos y enlaces: ficha del dataset, organismo, temáticas, fechas, licencias y ficheros descargables. **No devuelve cifras ni descarga los ficheros** |
+| **Idioma** | Herramientas, descripciones y respuestas en castellano |
+| **Estado** | No oficial, sin relación con datos.gob.es, Red.es ni la Junta de Andalucía |
 
-**Why use it**
+**Por qué usarlo**
 
-- **Real search over the catalogue.** It searches titles, descriptions and keywords, ignoring case
-  and accents, and gives the total number of results. The portal's public API can only search
-  titles; this server also uses the portal's SPARQL endpoint.
-- **Combinable filters.** Theme, publisher, file format and modification dates, all at once and
-  sorted by date.
-- **Compact responses.** JSON trimmed to what is useful, paginated and size-capped, so the
-  assistant is not flooded by the portal's responses.
-- **Always sourced.** Each result includes the publisher, the last modification date and the
-  dataset URL on datos.gob.es, as the reuse terms require.
-- **The BOJA, full text.** Search by words or by an exact phrase checked literally, with publisher
-  and date filters.
+- **Búsqueda de verdad en el catálogo.** Busca en el título, la descripción y las palabras clave,
+  sin distinguir mayúsculas ni tildes, y da el total de resultados. La API pública del portal
+  solo permite buscar en el título; este servidor usa además su punto SPARQL.
+- **Filtros combinables.** Temática, organismo publicador, formato de fichero y fechas de
+  modificación, todos a la vez y con orden por fecha.
+- **Respuestas compactas.** JSON recortado a lo útil, paginado y con un tope de tamaño, para que
+  el asistente no se ahogue con las respuestas del portal.
+- **Siempre con fuente.** Cada resultado lleva el organismo publicador, la fecha de última
+  modificación y la URL del conjunto de datos en datos.gob.es, como exigen las condiciones de
+  reutilización.
+- **El BOJA, por texto completo.** Búsqueda por palabras o por frase exacta comprobada
+  literalmente, con filtros de organismo y fechas.
 
-## Contents
+## Contenido
 
-- [Quick start](#quick-start)
-- [Installation](#installation)
-  - [Run locally](#run-locally)
-  - [Connect a client](#connect-a-client)
-- [Example questions](#example-questions)
-- [Available tools](#available-tools)
-- [How it searches](#how-it-searches)
-- [Development](#development)
-- [Troubleshooting](#troubleshooting)
-- [Limitations](#limitations)
-- [Privacy](#privacy)
-- [Data source and attribution](#data-source-and-attribution)
-- [Links](#links)
-- [Work in progress and disclaimer](#work-in-progress-and-disclaimer)
-- [Contributing](#contributing)
-- [Licensing](#licensing)
+- [Inicio rápido](#inicio-rápido)
+- [Instalación](#instalación)
+  - [Ejecutar en local](#ejecutar-en-local)
+  - [Conectar un cliente](#conectar-un-cliente)
+- [Preguntas de ejemplo](#preguntas-de-ejemplo)
+- [Herramientas disponibles](#herramientas-disponibles)
+- [Cómo busca](#cómo-busca)
+- [Desarrollo](#desarrollo)
+- [Solución de problemas](#solución-de-problemas)
+- [Limitaciones](#limitaciones)
+- [Privacidad](#privacidad)
+- [Fuente de los datos y atribución](#fuente-de-los-datos-y-atribución)
+- [Enlaces](#enlaces)
+- [Trabajo en curso y aviso legal](#trabajo-en-curso-y-aviso-legal)
+- [Contribuciones](#contribuciones)
+- [Licencia](#licencia)
 
-## Quick start
+## Inicio rápido
 
-1. Install [`uv`](https://docs.astral.sh/uv/) and clone the repository ([details](#run-locally)).
-2. Register the server in your client, for example with Claude Code:
+1. Instala [`uv`](https://docs.astral.sh/uv/) y clona el repositorio ([detalles](#ejecutar-en-local)).
+2. Registra el servidor en tu cliente, por ejemplo con Claude Code:
 
    ```bash
    claude mcp add datosgob -- uv run --directory /path/to/datosgob-mcp datosgob-mcp
    ```
 
-3. Ask a question: *"Search datos.gob.es for datasets about air quality with CSV files."*
+3. Haz una pregunta: *"Busca en datos.gob.es conjuntos de datos sobre calidad del aire con ficheros CSV."*
 
-## Installation
+## Instalación
 
-### Run locally
+### Ejecutar en local
 
-**Requirements:** Python 3.11 or later and [`uv`](https://docs.astral.sh/uv/). `uv` downloads the
-Python version it needs if you do not have it.
+**Requisitos:** Python 3.11 o superior y [`uv`](https://docs.astral.sh/uv/). `uv` descarga la
+versión de Python que haga falta si no la tienes.
 
 ```bash
 git clone https://github.com/jlrpalomar/datosgob-mcp.git
@@ -112,44 +115,44 @@ uv sync
 uv run datosgob-mcp
 ```
 
-The server starts on the `stdio` transport and waits for an MCP client. It prints nothing until a
-client connects; this is expected. Press `Ctrl+C` to stop it.
+El servidor arranca con el transporte `stdio` y espera a un cliente MCP. No muestra nada hasta
+que se conecta un cliente; es lo esperado. Para salir, pulsa `Ctrl+C`.
 
-To update an existing clone, run `git pull` and then `uv sync` again.
+Para actualizar un clon existente, ejecuta `git pull` y después `uv sync` de nuevo.
 
 <details>
-<summary>Without cloning: run it straight from GitHub with <code>uvx</code></summary>
+<summary>Sin clonar: ejecutarlo directamente desde GitHub con <code>uvx</code></summary>
 
-`uvx` downloads the code, installs it in a temporary environment and starts it:
+`uvx` descarga el código, lo instala en un entorno temporal y lo arranca:
 
 ```bash
 uvx --from git+https://github.com/jlrpalomar/datosgob-mcp datosgob-mcp
 ```
 
-In the configuration snippets below, use `"command": "uvx"` and
-`"args": ["--from", "git+https://github.com/jlrpalomar/datosgob-mcp", "datosgob-mcp"]` instead.
-To move to a new version, run `uv cache clean` or add `--refresh` to the arguments.
+En los fragmentos de configuración de abajo, usa entonces `"command": "uvx"` y
+`"args": ["--from", "git+https://github.com/jlrpalomar/datosgob-mcp", "datosgob-mcp"]`.
+Para pasar a una versión nueva, ejecuta `uv cache clean` o añade `--refresh` a los argumentos.
 
 </details>
 
-### Connect a client
+### Conectar un cliente
 
-In the snippets below, replace `/path/to/datosgob-mcp` with the absolute path of your clone.
+En los fragmentos siguientes, sustituye `/path/to/datosgob-mcp` por la ruta absoluta de tu clon.
 
-#### Command-line clients (one line)
+#### Clientes de línea de comandos (una línea)
 
-| Client | Command |
+| Cliente | Comando |
 | --- | --- |
 | Claude Code | `claude mcp add datosgob -- uv run --directory /path/to/datosgob-mcp datosgob-mcp` |
 | Codex (OpenAI) | `codex mcp add datosgob -- uv run --directory /path/to/datosgob-mcp datosgob-mcp` |
 | VS Code | `code --add-mcp '{"name":"datosgob","command":"uv","args":["run","--directory","/path/to/datosgob-mcp","datosgob-mcp"]}'` |
 
-In Claude Code the registration applies by default only to the project where you run it; add
-`--scope user` to have it in every project.
+En Claude Code el registro vale por defecto solo para el proyecto en el que lo ejecutas; añade
+`--scope user` para tenerlo en todos.
 
-#### Clients with a JSON file
+#### Clientes con un fichero JSON
 
-Most clients read the same block. Paste it into your client's file and restart it:
+La mayoría de los clientes leen el mismo bloque. Pégalo en el fichero de tu cliente y reinícialo:
 
 ```json
 {
@@ -162,19 +165,19 @@ Most clients read the same block. Paste it into your client's file and restart i
 }
 ```
 
-| Client | Configuration file |
+| Cliente | Fichero de configuración |
 | --- | --- |
 | Claude Desktop (macOS) | `~/Library/Application Support/Claude/claude_desktop_config.json` |
 | Claude Desktop (Windows) | `%APPDATA%\Claude\claude_desktop_config.json` |
-| Cursor | `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project) |
+| Cursor | `~/.cursor/mcp.json` (global) o `.cursor/mcp.json` (proyecto) |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
 | Gemini CLI | `~/.gemini/settings.json` |
-| Cline, LM Studio and others | The client's MCP settings file (same `mcpServers` block) |
+| Cline, LM Studio y otros | El fichero de ajustes MCP del cliente (mismo bloque `mcpServers`) |
 
-Some clients use a different format:
+Algunos clientes usan un formato distinto:
 
 <details>
-<summary>VS Code (<code>.vscode/mcp.json</code>): <code>servers</code> key and a <code>type</code></summary>
+<summary>VS Code (<code>.vscode/mcp.json</code>): clave <code>servers</code> y un <code>type</code></summary>
 
 ```json
 {
@@ -191,7 +194,7 @@ Some clients use a different format:
 </details>
 
 <details>
-<summary>Codex (<code>~/.codex/config.toml</code>): TOML instead of JSON</summary>
+<summary>Codex (<code>~/.codex/config.toml</code>): TOML en lugar de JSON</summary>
 
 ```toml
 [mcp_servers.datosgob]
@@ -202,7 +205,7 @@ args = ["run", "--directory", "/path/to/datosgob-mcp", "datosgob-mcp"]
 </details>
 
 <details>
-<summary>opencode (<code>~/.config/opencode/opencode.jsonc</code>): <code>mcp</code> key with <code>type</code> and a command array</summary>
+<summary>opencode (<code>~/.config/opencode/opencode.jsonc</code>): clave <code>mcp</code> con <code>type</code> y un array de comando</summary>
 
 ```json
 {
@@ -218,212 +221,215 @@ args = ["run", "--directory", "/path/to/datosgob-mcp", "datosgob-mcp"]
 
 </details>
 
-## Example questions
+## Preguntas de ejemplo
 
-The catalogue's metadata is mostly in Spanish, so questions and search terms in Spanish work best.
+- "¿Qué conjuntos de datos sobre calidad del aire hay en datos.gob.es con ficheros CSV?"
+- "¿Qué datos abiertos publica el Ayuntamiento de Málaga sobre transporte?"
+- "Dame los conjuntos de datos de medio ambiente que se han actualizado este mes."
+- "¿Qué licencia tienen los ficheros de este conjunto de datos, y dónde los descargo en JSON?"
+- "Busca en el BOJA las disposiciones que mencionan la frase «olivo centenario»."
+- "¿Qué ha publicado en el BOJA la Consejería de Sostenibilidad sobre vías pecuarias en 2025?"
 
-- "¿Qué conjuntos de datos sobre calidad del aire hay en datos.gob.es con ficheros CSV?" (*What air quality datasets with CSV files are there on datos.gob.es?*)
-- "¿Qué datos abiertos publica el Ayuntamiento de Málaga sobre transporte?" (*What open data on transport does Málaga City Council publish?*)
-- "Dame los conjuntos de datos de medio ambiente que se han actualizado este mes." (*Give me the environment datasets updated this month.*)
-- "¿Qué licencia tienen los ficheros de este conjunto de datos, y dónde los descargo en JSON?" (*What licence do this dataset's files have, and where can I download them in JSON?*)
-- "Busca en el BOJA las disposiciones que mencionan la frase «olivo centenario»." (*Search the BOJA for provisions mentioning the phrase "olivo centenario".*)
-- "¿Qué ha publicado en el BOJA la Consejería de Sostenibilidad sobre vías pecuarias en 2025?" (*What has the Regional Ministry of Sustainability published in the BOJA on livestock trails in 2025?*)
+## Herramientas disponibles
 
-## Available tools
+El servidor expone seis herramientas de solo lectura. Las cinco primeras trabajan sobre el
+catálogo de datos.gob.es; la sexta, sobre el BOJA.
 
-The server exposes six read-only tools. The first five work on the datos.gob.es catalogue; the
-sixth, on the BOJA.
-
-| Tool | Description |
+| Herramienta | Descripción |
 | --- | --- |
-| `buscar_datasets` | Searches datasets by words in the title, description and keywords, with optional theme, publisher, format and modification date filters. Gives the total number of results and each publisher's name. Paginated. |
-| `obtener_dataset` | A dataset's record: description, publisher, themes, keywords, dates, update frequency, geographic coverage, licences and a sample of 5 of its files. |
-| `listar_distribuciones` | A dataset's downloadable files (access link and, if any, direct download link), paginated and filterable by format. |
-| `buscar_organismos` | Searches publishers by name or code and gives their code for the `publicador` filter, with how many datasets each one publishes. |
-| `listar_tematicas` | The catalogue's 22 official themes (id and name), accepted by the `tematica` filter. |
-| `buscar_boja` | Searches BOJA provisions (since 1979) by words or exact phrase, in the summary, the full text or both, with publisher and date filters. |
+| `buscar_datasets` | Busca conjuntos de datos por palabras en el título, la descripción y las palabras clave, con filtros opcionales de temática, organismo publicador, formato y fechas de modificación. Da el total de resultados y el nombre de cada organismo. Paginada. |
+| `obtener_dataset` | Ficha de un conjunto de datos: descripción, organismo, temáticas, palabras clave, fechas, frecuencia de actualización, ámbito geográfico, licencias y una muestra de 5 de sus ficheros. |
+| `listar_distribuciones` | Ficheros descargables de un conjunto de datos (enlace de acceso y, si existe, de descarga directa), paginados y filtrables por formato. |
+| `buscar_organismos` | Busca organismos publicadores por nombre o código y da su código para el filtro `publicador`, con cuántos conjuntos de datos publica cada uno. |
+| `listar_tematicas` | Las 22 temáticas oficiales del catálogo (id y nombre), que acepta el filtro `tematica`. |
+| `buscar_boja` | Busca disposiciones del Boletín Oficial de la Junta de Andalucía (desde 1979) por palabras o frase exacta, en el sumario, el texto completo o ambos, con filtros de organismo y fechas. |
 
-The parameters of each tool, the fields of its responses and real examples are in the
-[reference](Resources/Reference.md#tools).
+Los parámetros de cada herramienta, los campos de sus respuestas y ejemplos reales están en la
+[referencia](Resources/Reference.es.md#herramientas).
 
-How the assistant uses the tools (usual case):
+Cómo usa las herramientas (caso habitual):
 
 ```mermaid
 sequenceDiagram
-    participant A as AI assistant
-    participant S as datosgob-mcp server
+    participant A as Asistente de IA
+    participant S as Servidor datosgob-mcp
     participant P as datos.gob.es
 
-    Note over A,S: Optional · turn a name into a filter
+    Note over A,S: Opcional · traducir un nombre en un filtro
     A->>S: buscar_organismos("ayuntamiento malaga")
-    S->>P: list of publishers (cached 24 h)
-    S-->>A: publisher code (L01290672)
+    S->>P: lista de organismos (en caché 24 h)
+    S-->>A: código del organismo (L01290672)
 
-    Note over A,S: Step 1 · search
+    Note over A,S: Paso 1 · buscar
     A->>S: buscar_datasets(texto, publicador, formato...)
-    S->>P: SPARQL query (if it fails, data API)
-    S-->>A: results (id, title, publisher, date) + total
+    S->>P: consulta SPARQL (si falla, API de datos)
+    S-->>A: resultados (id, título, organismo, fecha) + total
 
-    Note over A,S: Step 2 · the record
+    Note over A,S: Paso 2 · la ficha
     A->>S: obtener_dataset(id)
-    S->>P: record, licences and sample of files
-    S-->>A: compact record
+    S->>P: ficha, licencias y muestra de ficheros
+    S-->>A: ficha compacta
 
-    Note over A,S: Step 3 · the files
+    Note over A,S: Paso 3 · los ficheros
     A->>S: listar_distribuciones(id, formato)
-    S->>P: dataset distributions
-    S-->>A: access and download links
+    S->>P: distribuciones del dataset
+    S-->>A: enlaces de acceso y descarga
 ```
 
-The server sends the client instructions with this flow and search tips, so there is no need to
-explain it to the assistant. The order is the usual one, not a requirement: any tool can be called
-at any time with a valid `id`.
+El servidor envía al cliente unas instrucciones con este flujo y con consejos de búsqueda, así
+que no hace falta explicárselo al asistente. El orden es el habitual, no obligatorio: cualquier
+herramienta se puede llamar en cualquier momento con un `id` válido.
 
-All six tools are annotated with `readOnlyHint`, `idempotentHint` and `openWorldHint`, and with
-`destructiveHint` set to false.
+Las seis herramientas están anotadas con `readOnlyHint`, `idempotentHint` y `openWorldHint`, y
+con `destructiveHint` a falso.
 
-## How it searches
+## Cómo busca
 
-A summary; the full details are in the [reference](Resources/Reference.md#how-buscar_datasets-searches).
+Un resumen; el detalle completo está en la [referencia](Resources/Reference.es.md#cómo-busca-buscar_datasets).
 
-- **Text.** All words must appear, in any order, in the title, description or keywords, ignoring
-  case and accents. Words of 5 letters or more also match as the start of another word
-  (`contamina` finds "contaminación"); shorter ones match as whole words or with their plural.
-  Spanish articles and prepositions are ignored. Up to 6 words.
-- **Fallback.** The full search goes through the portal's SPARQL endpoint. If it fails or takes
-  longer than 15 seconds, the server searches with the data API, which only looks at titles and
-  gives no total; the response says so in `nota_busqueda`.
-- **Filters.** Theme, publisher, format (`csv`, `json`, `xlsx`, `excel`, `geojson`…) and
-  modification dates by day in peninsular Spanish time, all combinable.
-- **BOJA.** The Andalusian search service reduces words to their stem ("olivo" also finds "olivar"
-  or "olivos"). With `frase_exacta`, the server checks that each candidate contains the literal
-  phrase.
+- **Texto.** Deben aparecer todas las palabras, en cualquier orden, en el título, la descripción
+  o las palabras clave, sin distinguir mayúsculas ni tildes. Las palabras de 5 letras o más
+  casan también como comienzo de otra (`contamina` encuentra «contaminación»); las más cortas,
+  como palabra completa o con su plural. Los artículos y preposiciones se ignoran. Máximo 6
+  palabras.
+- **Vía de respaldo.** La búsqueda completa va por el punto SPARQL del portal. Si este falla o
+  tarda más de 15 segundos, se busca con la API de datos, que solo mira el título y no da el
+  total; la respuesta lo indica en `nota_busqueda`.
+- **Filtros.** Temática, organismo, formato (`csv`, `json`, `xlsx`, `excel`, `geojson`…) y fechas
+  de modificación por día en hora peninsular, combinables entre sí.
+- **BOJA.** El buscador de la Junta reduce las palabras a su raíz («olivo» encuentra también
+  «olivar» u «olivos»). Con `frase_exacta`, el servidor comprueba en cada candidato que la frase
+  aparece literal.
 
-## Development
+## Desarrollo
 
-The server is a small package in `src/datosgob_mcp/`:
+El servidor es un paquete pequeño en `src/datosgob_mcp/`:
 
-| File | Role |
+| Fichero | Función |
 | --- | --- |
-| `server.py` | Entry point (`datosgob-mcp`); starts the server on `stdio`. |
-| `tools.py` | The MCP server instance, the six tools, the fallback to the API when SPARQL fails, and the response size cap. |
-| `client.py` | HTTP client for the portal's data API (httpx): retries only temporary errors and produces short error messages. |
-| `sparql.py` | Queries to the portal's SPARQL endpoint (full text, totals, publisher names and licences). |
-| `query.py` | Input validation and API query building, including the format table. |
-| `normalize.py` | Normalisation of the portal's responses, which deliver the same field with different types. |
-| `boja.py` | Client and queries for the BOJA search service, and local exact-phrase checking. |
-| `config.py` | Endpoints, timeouts, size limits and the instructions the server sends to the client. |
+| `server.py` | Punto de entrada (`datosgob-mcp`); arranca el servidor por `stdio`. |
+| `tools.py` | La instancia del servidor MCP, las seis herramientas, la vuelta a la API cuando falla SPARQL y el tope de tamaño de las respuestas. |
+| `client.py` | Cliente HTTP de la API de datos del portal (httpx): reintentos solo de errores temporales y mensajes de error cortos. |
+| `sparql.py` | Consultas al punto SPARQL del portal (texto completo, totales, nombres de organismo y licencias). |
+| `query.py` | Validación de las entradas y construcción de las consultas de la API, incluida la tabla de formatos. |
+| `normalize.py` | Normalización de las respuestas del portal, que llegan con tipos distintos para un mismo campo. |
+| `boja.py` | Cliente y consultas del buscador del BOJA, y comprobación local de la frase exacta. |
+| `config.py` | Direcciones, plazos, límites de tamaño e instrucciones que el servidor envía al cliente. |
 
-Design decisions and quirks of the portal's APIs are described in the
-[reference](Resources/Reference.md#design-notes).
+Las decisiones de diseño y las particularidades de las APIs del portal están en la
+[referencia](Resources/Reference.es.md#notas-de-diseño).
 
-Run the tests (with mocked APIs, no network):
+Ejecuta las pruebas (con las APIs simuladas, sin red):
 
 ```bash
 uv run pytest
 ```
 
-Check against the real services (about a hundred small requests to datos.gob.es and the BOJA):
+Comprobación contra los servicios reales (alrededor de un centenar de peticiones pequeñas a
+datos.gob.es y al BOJA):
 
 ```bash
 DATOSGOB_LIVE=1 uv run pytest tests/test_live.py
 ```
 
-The live tests use specific datasets and provisions as references: if the portal removes them,
-others will have to be chosen. Tests with `sparql` in their name use the SPARQL endpoint, those
-with `boja` the Andalusian search service, and the rest force the API fallback.
+Las pruebas en vivo usan conjuntos de datos y disposiciones concretos como referencia: si el
+portal los retira habrá que elegir otros. Las que llevan `sparql` en el nombre usan el punto
+SPARQL, las de `boja` el buscador de la Junta y el resto fuerzan la vía de respaldo de la API.
 
-## Troubleshooting
+## Solución de problemas
 
-| Symptom | Fix |
+| Síntoma | Solución |
 | --- | --- |
-| The server does not show up in the client | Check that `/path/to/datosgob-mcp` is an absolute path and restart the client completely. In Claude Code, check the scope with `claude mcp list` from the project directory. |
-| `datos.gob.es falló al procesar la consulta (HTTP 900)` or another portal error | The portal is down or rate-limiting for a while. Try again later. |
-| Responses include `nota_busqueda` | The SPARQL endpoint did not answer and only titles were searched, with no total. Usually temporary. |
-| A search finds nothing | Try fewer words, synonyms or the word stem (`contamina`). For a publisher's data, use the `publicador` filter with its code rather than its name in the text. |
-| The theme filter does not work with a publisher | Some publishers classify everything under the same theme (for example, "Sector público"). Search by text. |
-| Code changes have no effect | The client starts the server when the session opens: open a new one or restart the client. |
+| El servidor no aparece en el cliente | Comprueba que `/path/to/datosgob-mcp` es una ruta absoluta y reinicia el cliente por completo. En Claude Code, mira el alcance con `claude mcp list` desde el directorio del proyecto. |
+| `datos.gob.es falló al procesar la consulta (HTTP 900)` u otro error del portal | El portal está caído o limitando peticiones durante un rato. Inténtalo más tarde. |
+| Las respuestas traen `nota_busqueda` | El punto SPARQL no respondió y se buscó solo en el título, sin total. Suele ser temporal. |
+| Una búsqueda no encuentra nada | Prueba con menos palabras, sinónimos o la raíz de la palabra (`contamina`). Para los datos de un organismo, usa el filtro `publicador` con su código en lugar de su nombre en el texto. |
+| El filtro de temática no sirve con un organismo | Algunos organismos clasifican todo bajo una misma temática (por ejemplo, «Sector público»). Busca por texto. |
+| Los cambios en el código no se notan | El cliente arranca el servidor al abrir la sesión: abre una nueva o reinicia el cliente. |
 
-## Limitations
+## Limitaciones
 
-- The data depends on the public services of datos.gob.es and the Regional Government of
-  Andalusia; availability and response times are theirs.
-- Metadata and links only: the server does not download or read the files' content.
-- Metadata quality is whatever each publisher declares: if a file does not declare its format, or
-  declares a generic one, the format filter will not find it.
-- The portal's SPARQL endpoint has no published usage limits. If it fails, the search falls back
-  to the API, which only looks at titles.
-- Part of the behaviour relies on API parameters that work but are not in its documentation; if the
-  portal changes platform they may stop working ([details](Resources/Reference.md#design-notes)).
-- The BOJA does not count or paginate beyond 10,000 results, and an exact phrase checks at most
-  200 candidates.
-- There is no tool for the BOE (the national gazette) or other regional gazettes.
+- Los datos dependen de los servicios públicos de datos.gob.es y de la Junta de Andalucía; la
+  disponibilidad y los tiempos de respuesta son los suyos.
+- Solo metadatos y enlaces: el servidor no descarga ni lee el contenido de los ficheros.
+- La calidad de los metadatos es la que declara cada organismo: si un fichero no declara su
+  formato, o lo declara de forma genérica, el filtro de formato no lo encuentra.
+- El punto SPARQL del portal no tiene límites de uso publicados. Si falla, la búsqueda cae a la
+  API, que solo mira el título.
+- Parte del funcionamiento depende de parámetros de la API que funcionan pero no están en su
+  documentación; si el portal cambia de plataforma pueden dejar de funcionar
+  ([detalle](Resources/Reference.es.md#notas-de-diseño)).
+- El BOJA no cuenta ni pagina más allá de 10.000 resultados, y una frase exacta revisa como
+  mucho 200 candidatos.
+- No hay herramienta para el BOE ni para otros boletines autonómicos.
 
-The full list is in the [reference](Resources/Reference.md#known-limitations).
+La lista completa está en la [referencia](Resources/Reference.es.md#limitaciones-conocidas).
 
-## Privacy
+## Privacidad
 
-No authentication or personal data is required. The server only sends datos.gob.es and the BOJA
-search service the queries needed to answer, with a generic client identifier
-(`datosgob-mcp/<version>`) that carries no data about the machine or the user. Nothing is stored on
-disk: the lists of themes and publishers are kept in memory for 24 hours.
+No se necesita autenticación ni datos personales. El servidor solo envía a datos.gob.es y al
+buscador del BOJA las consultas necesarias para responder, con un identificador de cliente
+genérico (`datosgob-mcp/<versión>`) que no lleva datos del equipo ni del usuario. No guarda
+nada en disco: la lista de temáticas y la de organismos se guardan 24 horas en memoria.
 
-## Data source and attribution
+## Fuente de los datos y atribución
 
-The metadata comes from the [datos.gob.es](https://datos.gob.es) catalogue, run by Red.es for the
-Spanish Ministry for Digital Transformation and the Civil Service, and is retrieved from its
-[data API](https://datos.gob.es/es/apidata) and its [SPARQL endpoint](https://datos.gob.es/es/sparql).
-Reuse requires citing the source and the date of last update, without suggesting that the owner
-endorses the use made of it.
+Los metadatos proceden del catálogo [datos.gob.es](https://datos.gob.es), que gestiona Red.es
+para el Ministerio para la Transformación Digital y de la Función Pública, y se obtienen de su
+[API de datos](https://datos.gob.es/es/apidata) y su
+[punto SPARQL](https://datos.gob.es/es/sparql). Su reutilización exige citar la fuente y la fecha
+de última actualización, sin sugerir que el titular respalda el uso que se haga de ellos.
 
-BOJA provisions come from the search API of the Regional Government of Andalusia, the same one
-linked from its "BOJA - Disposiciones del año…" datasets in the catalogue.
+Las disposiciones del BOJA proceden de la API de búsqueda de la Junta de Andalucía, la misma
+que enlazan sus conjuntos de datos «BOJA - Disposiciones del año…» en el catálogo.
 
-The project was inspired by the exercise "Agente conversacional con MCP Server para datos.gob.es"
-(Conversational agent with an MCP server for datos.gob.es), produced under the Aporta Initiative
-(Spanish Ministry for Digital Transformation and the Civil Service, through Red.es) and published
-under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licence. The tool concept and
-the map of API routes were taken from it; the code is new.
+El proyecto se inspiró en el ejercicio «Agente conversacional con MCP Server para datos.gob.es»,
+elaborado en el marco de la Iniciativa Aporta (Ministerio para la Transformación Digital y de la
+Función Pública, a través de Red.es) y publicado bajo licencia
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). De él se tomaron el concepto de las
+herramientas y el mapa de rutas de la API; el código es nuevo.
 
-## Links
+## Enlaces
 
 - [Model Context Protocol](https://modelcontextprotocol.io)
-- [datos.gob.es](https://datos.gob.es) · [Data API](https://datos.gob.es/es/apidata) · [SPARQL endpoint](https://datos.gob.es/es/sparql)
-- [Official Gazette of the Regional Government of Andalusia (BOJA)](https://www.juntadeandalucia.es/eboja.html)
-- [Tools and search reference](Resources/Reference.md)
-- [Official INE MCP server](https://github.com/es-ine/mcp), for official statistics (unemployment, CPI, population…)
+- [datos.gob.es](https://datos.gob.es) · [API de datos](https://datos.gob.es/es/apidata) · [Punto SPARQL](https://datos.gob.es/es/sparql)
+- [Boletín Oficial de la Junta de Andalucía](https://www.juntadeandalucia.es/eboja.html)
+- [Referencia de herramientas y búsqueda](Resources/Reference.es.md)
+- [MCP oficial del INE](https://github.com/es-ine/mcp), para estadísticas oficiales (paro, IPC, población…)
 
-## Work in progress and disclaimer
+## Trabajo en curso y aviso legal
 
-### Work in progress
+### Trabajo en curso
 
-This project is under development. The tools and the format of their responses may change between
-versions.
+Este proyecto está en desarrollo. Las herramientas y el formato de sus respuestas pueden cambiar
+entre versiones.
 
-### Disclaimer
+### Aviso legal
 
-This project is **unofficial** and is not affiliated with datos.gob.es, Red.es, the Spanish
-Ministry for Digital Transformation and the Civil Service, the Regional Government of Andalusia or
-the bodies that publish the data.
+Este proyecto **no es oficial** y no tiene relación con datos.gob.es, Red.es, el Ministerio para
+la Transformación Digital y de la Función Pública, la Junta de Andalucía ni los organismos que
+publican los datos.
 
-The software is provided **"as is"**, without warranty of any kind, express or implied, under the
-terms of the licence. Any use of it and of the data it returns is the user's responsibility; before
-basing a decision on a piece of data, check it at the original source.
+El software se ofrece **"tal cual"**, sin garantía de ningún tipo, ni expresa ni implícita, en
+los términos de la licencia. El uso que se haga de él y de los datos que devuelve es
+responsabilidad de quien lo utiliza; antes de basar una decisión en un dato, compruébalo en la
+fuente original.
 
-## Contributing
+## Contribuciones
 
-Contributions are welcome through issues and pull requests. Pull requests must include tests and,
-if behaviour changes, updated documentation (this README, its Spanish version and the reference).
-Tests must not depend on the network: use the mocked APIs in `tests/conftest.py`, and keep checks
-against the real services in `tests/test_live.py`.
+Las contribuciones son bienvenidas mediante incidencias (*issues*) y *pull requests*. Las *pull
+requests* deben incluir pruebas y, si cambia el comportamiento, la documentación actualizada (este
+README, su versión en inglés y la referencia). Las pruebas no deben depender de la red: usa las
+APIs simuladas de `tests/conftest.py`, y deja las comprobaciones contra los servicios reales para
+`tests/test_live.py`.
 
-Do not use real people's names in examples, tests or documentation.
+No uses nombres de personas reales en ejemplos, pruebas ni documentación.
 
-To report a security problem, see [SECURITY.md](SECURITY.md).
+Para comunicar un problema de seguridad, consulta [SECURITY.md](SECURITY.md).
 
-## Licensing
+## Licencia
 
-The code of this project is released under the
-[European Union Public Licence v. 1.2 (EUPL-1.2)](LICENSE). The EUPL is equally valid in all
-official EU languages; see the
-[official texts](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12).
+El código de este proyecto se publica bajo la
+[Licencia Pública de la Unión Europea v. 1.2 (EUPL-1.2)](LICENSE). La EUPL tiene la misma validez
+en todas las lenguas oficiales de la UE; puedes leer el
+[texto oficial en castellano](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12).

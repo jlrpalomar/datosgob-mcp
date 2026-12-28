@@ -31,7 +31,7 @@ dependencies = [
 [project.urls]
 Repository = "https://github.com/jlrpalomar/datosgob-mcp"
 Issues = "https://github.com/jlrpalomar/datosgob-mcp/issues"
-Documentation = "https://github.com/jlrpalomar/datosgob-mcp/blob/main/Resources/Reference.md"
+Documentation = "https://github.com/jlrpalomar/datosgob-mcp/blob/main/Resources/Reference.es.md"
 
 [project.scripts]
 datosgob-mcp = "datosgob_mcp.server:main"
