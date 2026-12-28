@@ -1,0 +1,21 @@
+# Entornos y cachés de Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Paquetes construidos
+build/
+dist/
+*.egg-info/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+
+# Ficheros locales que no deben publicarse
+.env
+*.log

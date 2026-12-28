@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "datosgob-mcp"
+version = "0.3.0"
+description = "Servidor MCP no oficial para el catálogo de datos abiertos de datos.gob.es y el BOJA"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "EUPL-1.2"
+license-files = ["LICENSE"]
+authors = [{ name = "jlrpalomar" }]
+keywords = ["mcp", "model-context-protocol", "datos-abiertos", "open-data", "datos.gob.es", "boja", "andalucia", "spain"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: Spanish",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "mcp>=2.3,<3",
+    "httpx>=0.27,<1",
+]
+
+[project.urls]
+Repository = "https://github.com/jlrpalomar/datosgob-mcp"
+Issues = "https://github.com/jlrpalomar/datosgob-mcp/issues"
+Documentation = "https://github.com/jlrpalomar/datosgob-mcp/blob/main/Resources/Reference.md"
+
+[project.scripts]
+datosgob-mcp = "datosgob_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/datosgob_mcp"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: pruebas que llaman a la API real y al punto SPARQL de datos.gob.es (se ejecutan con DATOSGOB_LIVE=1)"]
